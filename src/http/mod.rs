@@ -580,7 +580,7 @@ mod tests {
                 when.method(POST)
                     .path("/publish")
                     .header("Authorization", "Bearer test-token")
-                    .body_contains("http://example.com/");
+                    .body_includes("http://example.com/");
                 then.status(200).body(r#"{"ok":true}"#);
             })
             .await;
@@ -629,9 +629,9 @@ mod tests {
                 when.method(POST)
                     .path("/batch")
                     .header("Authorization", "Bearer test-token")
-                    .body_contains("http://example.com/widgets/1")
-                    .body_contains("http://example.com/widgets/2")
-                    .body_contains("--===============7330845974216740156==--");
+                    .body_includes("http://example.com/widgets/1")
+                    .body_includes("http://example.com/widgets/2")
+                    .body_includes("--===============7330845974216740156==--");
                 then.status(200)
                     .header(
                         "Content-Type",
